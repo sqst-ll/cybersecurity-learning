@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>GuardLog 安全分析报告</title>
+<style>
+:root{color-scheme:light;--ink:#16302e;--muted:#536b68;--line:#d9e4df;--green:#176351}
+*{box-sizing:border-box}body{margin:0;background:#f2f5f0;color:var(--ink);font:15px/1.75 "Microsoft YaHei",system-ui,sans-serif}
+main{max-width:1120px;margin:0 auto;padding:48px 24px 60px}header{border-top:5px solid var(--green);padding-top:25px}
+.brand{font-size:13px;letter-spacing:3px;font-weight:700;color:var(--green)}h1{font-size:36px;line-height:1.3;margin:14px 0 10px}
+.subtitle,.meta,footer{color:var(--muted)}.meta{overflow-wrap:anywhere;font-size:13px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:30px 0}
+.stat{background:white;border:1px solid var(--line);border-radius:12px;padding:20px}.stat strong{display:block;font-size:32px;line-height:1.4}
+.stat span{color:var(--muted);font-size:13px}h2{font-size:22px;margin-top:32px}.note{padding:15px 18px;background:#e7efe9;border-radius:8px}
+.alert{background:white;border:1px solid var(--line);border-radius:12px;padding:23px;margin:16px 0;overflow-wrap:anywhere}
+.alert-heading{display:flex;gap:12px;align-items:center;flex-wrap:wrap}h3{font-size:19px;margin:0}.rule{margin-left:auto;color:var(--muted);font:12px/1.5 monospace}
+.badge{font-size:12px;padding:3px 10px;border-radius:6px;font-weight:700}.high{background:#fce1dc;color:#9a3029}.medium{background:#fff0ce;color:#805409}
+.source{font-family:monospace;font-size:15px}.source span{color:var(--muted)}.action{border-left:3px solid #aacabb;padding-left:12px}
+summary{cursor:pointer;color:var(--green);font-weight:600}.table-wrap{overflow-x:auto;margin-top:12px}table{width:100%;border-collapse:collapse;font-size:12px;text-align:left}
+th,td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}th{white-space:nowrap;color:var(--muted)}td:nth-child(2){white-space:nowrap}
+.empty{padding:30px;background:white;border-radius:12px}footer{border-top:1px solid var(--line);margin-top:32px;padding-top:16px;font-size:12px}
+@media(max-width:650px){main{padding:24px 14px}h1{font-size:28px}.stats{grid-template-columns:repeat(2,1fr)}.rule{margin-left:0;width:100%}.alert{padding:18px}}
+@media print{body{background:white}main{padding:0}details{display:block}.alert{break-inside:avoid}}
+</style></head><body><main>
+<header><div class="brand">GUARDLOG / SECURITY LAB</div><h1>让日志成为可追溯的安全证据</h1>
+<p class="subtitle">本地日志分析 · 四类规则 · 可展开证据 · 离线报告</p>
+<p class="meta">分析 #3 · 输入 sample.jsonl<br>
+日志范围 2026-01-15T09:00:00+00:00 → 2026-01-15T09:07:00+00:00<br>
+生成时间 2026-12-01T05:41:57.608064+00:00 · 所有时间统一为 UTC</p></header>
+<section class="stats" aria-label="分析统计">
+<div class="stat"><strong>36</strong><span>日志事件 / 13 个来源 IP</span></div>
+<div class="stat"><strong>5</strong><span>聚合告警</span></div>
+<div class="stat"><strong>1</strong><span>高优先级 / 待核实</span></div>
+<div class="stat"><strong>4</strong><span>中优先级 / 待排查</span></div></section>
+<div class="note">告警表示规则命中，需要结合上下文调查。未触发规则不代表系统安全。
+本项目是离线教学工具，检测结果不等同于已确认的攻击或入侵。</div>
+<h2>告警与调查线索</h2>
+        <article class="alert" id="alert-1">
+          <div class="alert-heading"><span class="badge medium">中优先级</span>
+            <h3>疑似暴力破解</h3><span class="rule">AUTH_FAILURE_BURST</span></div>
+          <p class="source">198.51.100.23 <span>／ admin</span></p>
+          <p>同一 IP 对同一账户在 300 秒内发生 5 次登录失败。</p>
+          <p class="action"><strong>排查建议</strong> 核查账户登录记录；结合业务情况配置限速、MFA 和失败锁定策略。</p>
+          <details><summary>查看 5 条证据与时间线</summary>
+            <div class="table-wrap"><table><thead><tr><th>原始行号</th><th>时间（UTC）</th>
+            <th>来源 IP</th><th>事件</th></tr></thead><tbody><tr><td>6</td><td>2026-01-15T09:01:00+00:00</td><td>198.51.100.23</td><td>账户 admin · failure</td></tr><tr><td>8</td><td>2026-01-15T09:01:20+00:00</td><td>198.51.100.23</td><td>账户 admin · failure</td></tr><tr><td>9</td><td>2026-01-15T09:01:40+00:00</td><td>198.51.100.23</td><td>账户 admin · failure</td></tr><tr><td>11</td><td>2026-01-15T09:02:00+00:00</td><td>198.51.100.23</td><td>账户 admin · failure</td></tr><tr><td>12</td><td>2026-01-15T09:02:20+00:00</td><td>198.51.100.23</td><td>账户 admin · failure</td></tr></tbody></table></div>
+          </details>
+        </article>
+        <article class="alert" id="alert-2">
+          <div class="alert-heading"><span class="badge high">高优先级</span>
+            <h3>连续失败后登录成功</h3><span class="rule">AUTH_SUCCESS_AFTER_FAILURES</span></div>
+          <p class="source">198.51.100.23 <span>／ admin</span></p>
+          <p>同一 IP、账户在 600 秒内有 6 次失败，随后登录成功；需要核实是否为本人操作。</p>
+          <p class="action"><strong>排查建议</strong> 核查设备和会话；若确认异常，撤销会话、重置凭据并启用 MFA。</p>
+          <details><summary>查看 7 条证据与时间线</summary>
+            <div class="table-wrap"><table><thead><tr><th>原始行号</th><th>时间（UTC）</th>
+            <th>来源 IP</th><th>事件</th></tr></thead><tbody><tr><td>6</td><td>2026-01-15T09:01:00+00:00</td><td>198.51.100.23</td><td>账户 admin · failure</td></tr><tr><td>8</td><td>2026-01-15T09:01:20+00:00</td><td>198.51.100.23</td><td>账户 admin · failure</td></tr><tr><td>9</td><td>2026-01-15T09:01:40+00:00</td><td>198.51.100.23</td><td>账户 admin · failure</td></tr><tr><td>11</td><td>2026-01-15T09:02:00+00:00</td><td>198.51.100.23</td><td>账户 admin · failure</td></tr><tr><td>12</td><td>2026-01-15T09:02:20+00:00</td><td>198.51.100.23</td><td>账户 admin · failure</td></tr><tr><td>13</td><td>2026-01-15T09:02:40+00:00</td><td>198.51.100.23</td><td>账户 admin · failure</td></tr><tr><td>15</td><td>2026-01-15T09:03:10+00:00</td><td>198.51.100.23</td><td>账户 admin · success</td></tr></tbody></table></div>
+          </details>
+        </article>
+        <article class="alert" id="alert-3">
+          <div class="alert-heading"><span class="badge medium">中优先级</span>
+            <h3>疑似路径扫描</h3><span class="rule">HTTP_PATH_SCAN</span></div>
+          <p class="source">203.0.113.80 <span>／ HTTP 路径</span></p>
+          <p>同一 IP 在 60 秒内访问 10 个不同路径；高频正常访问也可能触发。</p>
+          <p class="action"><strong>排查建议</strong> 检查请求来源、状态码和业务用途，确认后再设置访问速率限制。</p>
+          <details><summary>查看 10 条证据与时间线</summary>
+            <div class="table-wrap"><table><thead><tr><th>原始行号</th><th>时间（UTC）</th>
+            <th>来源 IP</th><th>事件</th></tr></thead><tbody><tr><td>20</td><td>2026-01-15T09:05:00+00:00</td><td>203.0.113.80</td><td>GET /admin · HTTP 404</td></tr><tr><td>21</td><td>2026-01-15T09:05:03+00:00</td><td>203.0.113.80</td><td>GET /login · HTTP 404</td></tr><tr><td>22</td><td>2026-01-15T09:05:06+00:00</td><td>203.0.113.80</td><td>GET /backup · HTTP 404</td></tr><tr><td>23</td><td>2026-01-15T09:05:09+00:00</td><td>203.0.113.80</td><td>GET /old · HTTP 404</td></tr><tr><td>24</td><td>2026-01-15T09:05:12+00:00</td><td>203.0.113.80</td><td>GET /test · HTTP 404</td></tr><tr><td>25</td><td>2026-01-15T09:05:15+00:00</td><td>203.0.113.80</td><td>GET /console · HTTP 404</td></tr><tr><td>26</td><td>2026-01-15T09:05:18+00:00</td><td>203.0.113.80</td><td>GET /manager · HTTP 404</td></tr><tr><td>27</td><td>2026-01-15T09:05:21+00:00</td><td>203.0.113.80</td><td>GET /api · HTTP 404</td></tr><tr><td>28</td><td>2026-01-15T09:05:24+00:00</td><td>203.0.113.80</td><td>GET /debug · HTTP 404</td></tr><tr><td>29</td><td>2026-01-15T09:05:27+00:00</td><td>203.0.113.80</td><td>GET /staging · HTTP 404</td></tr></tbody></table></div>
+          </details>
+        </article>
+        <article class="alert" id="alert-4">
+          <div class="alert-heading"><span class="badge medium">中优先级</span>
+            <h3>敏感路径访问</h3><span class="rule">HTTP_SENSITIVE_PATH</span></div>
+          <p class="source">198.51.100.44 <span>／ HTTP 路径</span></p>
+          <p>尝试访问环境配置或版本控制目录，共 2 次请求。状态码 200 也不能单独证明文件泄露。</p>
+          <p class="action"><strong>排查建议</strong> 确认响应实际内容；检查敏感文件是否进入发布目录，并修复访问控制。</p>
+          <details><summary>查看 2 条证据与时间线</summary>
+            <div class="table-wrap"><table><thead><tr><th>原始行号</th><th>时间（UTC）</th>
+            <th>来源 IP</th><th>事件</th></tr></thead><tbody><tr><td>33</td><td>2026-01-15T09:06:20+00:00</td><td>198.51.100.44</td><td>GET /.env · HTTP 403</td></tr><tr><td>34</td><td>2026-01-15T09:06:25+00:00</td><td>198.51.100.44</td><td>GET /.git/config · HTTP 403</td></tr></tbody></table></div>
+          </details>
+        </article>
+        <article class="alert" id="alert-5">
+          <div class="alert-heading"><span class="badge medium">中优先级</span>
+            <h3>敏感路径访问</h3><span class="rule">HTTP_SENSITIVE_PATH</span></div>
+          <p class="source">198.51.100.44 <span>／ HTTP 路径</span></p>
+          <p>包含父目录跳转片段，共 1 次请求。状态码 200 也不能单独证明文件泄露。</p>
+          <p class="action"><strong>排查建议</strong> 确认响应实际内容；检查敏感文件是否进入发布目录，并修复访问控制。</p>
+          <details><summary>查看 1 条证据与时间线</summary>
+            <div class="table-wrap"><table><thead><tr><th>原始行号</th><th>时间（UTC）</th>
+            <th>来源 IP</th><th>事件</th></tr></thead><tbody><tr><td>35</td><td>2026-01-15T09:06:30+00:00</td><td>198.51.100.44</td><td>GET /%2e%2e/etc/passwd · HTTP 403</td></tr></tbody></table></div>
+          </details>
+        </article>
+<footer>GuardLog v1.0 · Python 标准库实现 · 不加载外部资源<br>
+输入 SHA-256：700846bb35f5cdcdc8907bd065fa78969ebd3a336597ca5ea4e8636c58bc46b9<br>
+参数：{&quot;failure_threshold&quot;: 5, &quot;failure_window_seconds&quot;: 300, &quot;scan_threshold&quot;: 10, &quot;scan_window_seconds&quot;: 60, &quot;success_window_seconds&quot;: 600}</footer>
+</main></body></html>

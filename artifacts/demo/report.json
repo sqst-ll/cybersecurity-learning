@@ -1,0 +1,402 @@
+{
+  "version": "1.0.0",
+  "generated_at": "2026-12-01T05:41:57.608064+00:00",
+  "source_name": "sample.jsonl",
+  "source_sha256": "700846bb35f5cdcdc8907bd065fa78969ebd3a336597ca5ea4e8636c58bc46b9",
+  "settings": {
+    "failure_threshold": 5,
+    "failure_window_seconds": 300,
+    "success_window_seconds": 600,
+    "scan_threshold": 10,
+    "scan_window_seconds": 60
+  },
+  "run_id": 3,
+  "summary": {
+    "event_count": 36,
+    "auth_count": 17,
+    "http_count": 19,
+    "source_ip_count": 13,
+    "alert_count": 5,
+    "high_count": 1,
+    "medium_count": 4,
+    "first_seen": "2026-01-15T09:00:00+00:00",
+    "last_seen": "2026-01-15T09:07:00+00:00"
+  },
+  "alerts": [
+    {
+      "rule_id": "AUTH_FAILURE_BURST",
+      "severity": "medium",
+      "title": "疑似暴力破解",
+      "src_ip": "198.51.100.23",
+      "subject": "admin",
+      "first_seen": "2026-01-15T09:01:00+00:00",
+      "last_seen": "2026-01-15T09:02:20+00:00",
+      "evidence_ids": [
+        6,
+        8,
+        9,
+        11,
+        12
+      ],
+      "explanation": "同一 IP 对同一账户在 300 秒内发生 5 次登录失败。",
+      "recommendation": "核查账户登录记录；结合业务情况配置限速、MFA 和失败锁定策略。",
+      "evidence": [
+        {
+          "id": 6,
+          "timestamp": "2026-01-15T09:01:00+00:00",
+          "kind": "auth",
+          "src_ip": "198.51.100.23",
+          "user": "admin",
+          "outcome": "failure",
+          "method": "",
+          "path": "",
+          "status": null
+        },
+        {
+          "id": 8,
+          "timestamp": "2026-01-15T09:01:20+00:00",
+          "kind": "auth",
+          "src_ip": "198.51.100.23",
+          "user": "admin",
+          "outcome": "failure",
+          "method": "",
+          "path": "",
+          "status": null
+        },
+        {
+          "id": 9,
+          "timestamp": "2026-01-15T09:01:40+00:00",
+          "kind": "auth",
+          "src_ip": "198.51.100.23",
+          "user": "admin",
+          "outcome": "failure",
+          "method": "",
+          "path": "",
+          "status": null
+        },
+        {
+          "id": 11,
+          "timestamp": "2026-01-15T09:02:00+00:00",
+          "kind": "auth",
+          "src_ip": "198.51.100.23",
+          "user": "admin",
+          "outcome": "failure",
+          "method": "",
+          "path": "",
+          "status": null
+        },
+        {
+          "id": 12,
+          "timestamp": "2026-01-15T09:02:20+00:00",
+          "kind": "auth",
+          "src_ip": "198.51.100.23",
+          "user": "admin",
+          "outcome": "failure",
+          "method": "",
+          "path": "",
+          "status": null
+        }
+      ]
+    },
+    {
+      "rule_id": "AUTH_SUCCESS_AFTER_FAILURES",
+      "severity": "high",
+      "title": "连续失败后登录成功",
+      "src_ip": "198.51.100.23",
+      "subject": "admin",
+      "first_seen": "2026-01-15T09:01:00+00:00",
+      "last_seen": "2026-01-15T09:03:10+00:00",
+      "evidence_ids": [
+        6,
+        8,
+        9,
+        11,
+        12,
+        13,
+        15
+      ],
+      "explanation": "同一 IP、账户在 600 秒内有 6 次失败，随后登录成功；需要核实是否为本人操作。",
+      "recommendation": "核查设备和会话；若确认异常，撤销会话、重置凭据并启用 MFA。",
+      "evidence": [
+        {
+          "id": 6,
+          "timestamp": "2026-01-15T09:01:00+00:00",
+          "kind": "auth",
+          "src_ip": "198.51.100.23",
+          "user": "admin",
+          "outcome": "failure",
+          "method": "",
+          "path": "",
+          "status": null
+        },
+        {
+          "id": 8,
+          "timestamp": "2026-01-15T09:01:20+00:00",
+          "kind": "auth",
+          "src_ip": "198.51.100.23",
+          "user": "admin",
+          "outcome": "failure",
+          "method": "",
+          "path": "",
+          "status": null
+        },
+        {
+          "id": 9,
+          "timestamp": "2026-01-15T09:01:40+00:00",
+          "kind": "auth",
+          "src_ip": "198.51.100.23",
+          "user": "admin",
+          "outcome": "failure",
+          "method": "",
+          "path": "",
+          "status": null
+        },
+        {
+          "id": 11,
+          "timestamp": "2026-01-15T09:02:00+00:00",
+          "kind": "auth",
+          "src_ip": "198.51.100.23",
+          "user": "admin",
+          "outcome": "failure",
+          "method": "",
+          "path": "",
+          "status": null
+        },
+        {
+          "id": 12,
+          "timestamp": "2026-01-15T09:02:20+00:00",
+          "kind": "auth",
+          "src_ip": "198.51.100.23",
+          "user": "admin",
+          "outcome": "failure",
+          "method": "",
+          "path": "",
+          "status": null
+        },
+        {
+          "id": 13,
+          "timestamp": "2026-01-15T09:02:40+00:00",
+          "kind": "auth",
+          "src_ip": "198.51.100.23",
+          "user": "admin",
+          "outcome": "failure",
+          "method": "",
+          "path": "",
+          "status": null
+        },
+        {
+          "id": 15,
+          "timestamp": "2026-01-15T09:03:10+00:00",
+          "kind": "auth",
+          "src_ip": "198.51.100.23",
+          "user": "admin",
+          "outcome": "success",
+          "method": "",
+          "path": "",
+          "status": null
+        }
+      ]
+    },
+    {
+      "rule_id": "HTTP_PATH_SCAN",
+      "severity": "medium",
+      "title": "疑似路径扫描",
+      "src_ip": "203.0.113.80",
+      "subject": "HTTP 路径",
+      "first_seen": "2026-01-15T09:05:00+00:00",
+      "last_seen": "2026-01-15T09:05:27+00:00",
+      "evidence_ids": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "explanation": "同一 IP 在 60 秒内访问 10 个不同路径；高频正常访问也可能触发。",
+      "recommendation": "检查请求来源、状态码和业务用途，确认后再设置访问速率限制。",
+      "evidence": [
+        {
+          "id": 20,
+          "timestamp": "2026-01-15T09:05:00+00:00",
+          "kind": "http",
+          "src_ip": "203.0.113.80",
+          "user": "",
+          "outcome": "",
+          "method": "GET",
+          "path": "/admin",
+          "status": 404
+        },
+        {
+          "id": 21,
+          "timestamp": "2026-01-15T09:05:03+00:00",
+          "kind": "http",
+          "src_ip": "203.0.113.80",
+          "user": "",
+          "outcome": "",
+          "method": "GET",
+          "path": "/login",
+          "status": 404
+        },
+        {
+          "id": 22,
+          "timestamp": "2026-01-15T09:05:06+00:00",
+          "kind": "http",
+          "src_ip": "203.0.113.80",
+          "user": "",
+          "outcome": "",
+          "method": "GET",
+          "path": "/backup",
+          "status": 404
+        },
+        {
+          "id": 23,
+          "timestamp": "2026-01-15T09:05:09+00:00",
+          "kind": "http",
+          "src_ip": "203.0.113.80",
+          "user": "",
+          "outcome": "",
+          "method": "GET",
+          "path": "/old",
+          "status": 404
+        },
+        {
+          "id": 24,
+          "timestamp": "2026-01-15T09:05:12+00:00",
+          "kind": "http",
+          "src_ip": "203.0.113.80",
+          "user": "",
+          "outcome": "",
+          "method": "GET",
+          "path": "/test",
+          "status": 404
+        },
+        {
+          "id": 25,
+          "timestamp": "2026-01-15T09:05:15+00:00",
+          "kind": "http",
+          "src_ip": "203.0.113.80",
+          "user": "",
+          "outcome": "",
+          "method": "GET",
+          "path": "/console",
+          "status": 404
+        },
+        {
+          "id": 26,
+          "timestamp": "2026-01-15T09:05:18+00:00",
+          "kind": "http",
+          "src_ip": "203.0.113.80",
+          "user": "",
+          "outcome": "",
+          "method": "GET",
+          "path": "/manager",
+          "status": 404
+        },
+        {
+          "id": 27,
+          "timestamp": "2026-01-15T09:05:21+00:00",
+          "kind": "http",
+          "src_ip": "203.0.113.80",
+          "user": "",
+          "outcome": "",
+          "method": "GET",
+          "path": "/api",
+          "status": 404
+        },
+        {
+          "id": 28,
+          "timestamp": "2026-01-15T09:05:24+00:00",
+          "kind": "http",
+          "src_ip": "203.0.113.80",
+          "user": "",
+          "outcome": "",
+          "method": "GET",
+          "path": "/debug",
+          "status": 404
+        },
+        {
+          "id": 29,
+          "timestamp": "2026-01-15T09:05:27+00:00",
+          "kind": "http",
+          "src_ip": "203.0.113.80",
+          "user": "",
+          "outcome": "",
+          "method": "GET",
+          "path": "/staging",
+          "status": 404
+        }
+      ]
+    },
+    {
+      "rule_id": "HTTP_SENSITIVE_PATH",
+      "severity": "medium",
+      "title": "敏感路径访问",
+      "src_ip": "198.51.100.44",
+      "subject": "HTTP 路径",
+      "first_seen": "2026-01-15T09:06:20+00:00",
+      "last_seen": "2026-01-15T09:06:25+00:00",
+      "evidence_ids": [
+        33,
+        34
+      ],
+      "explanation": "尝试访问环境配置或版本控制目录，共 2 次请求。状态码 200 也不能单独证明文件泄露。",
+      "recommendation": "确认响应实际内容；检查敏感文件是否进入发布目录，并修复访问控制。",
+      "evidence": [
+        {
+          "id": 33,
+          "timestamp": "2026-01-15T09:06:20+00:00",
+          "kind": "http",
+          "src_ip": "198.51.100.44",
+          "user": "",
+          "outcome": "",
+          "method": "GET",
+          "path": "/.env",
+          "status": 403
+        },
+        {
+          "id": 34,
+          "timestamp": "2026-01-15T09:06:25+00:00",
+          "kind": "http",
+          "src_ip": "198.51.100.44",
+          "user": "",
+          "outcome": "",
+          "method": "GET",
+          "path": "/.git/config",
+          "status": 403
+        }
+      ]
+    },
+    {
+      "rule_id": "HTTP_SENSITIVE_PATH",
+      "severity": "medium",
+      "title": "敏感路径访问",
+      "src_ip": "198.51.100.44",
+      "subject": "HTTP 路径",
+      "first_seen": "2026-01-15T09:06:30+00:00",
+      "last_seen": "2026-01-15T09:06:30+00:00",
+      "evidence_ids": [
+        35
+      ],
+      "explanation": "包含父目录跳转片段，共 1 次请求。状态码 200 也不能单独证明文件泄露。",
+      "recommendation": "确认响应实际内容；检查敏感文件是否进入发布目录，并修复访问控制。",
+      "evidence": [
+        {
+          "id": 35,
+          "timestamp": "2026-01-15T09:06:30+00:00",
+          "kind": "http",
+          "src_ip": "198.51.100.44",
+          "user": "",
+          "outcome": "",
+          "method": "GET",
+          "path": "/%2e%2e/etc/passwd",
+          "status": 403
+        }
+      ]
+    }
+  ]
+}

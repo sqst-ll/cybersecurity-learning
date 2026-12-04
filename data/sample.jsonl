@@ -1,0 +1,36 @@
+{"timestamp": "2026-01-15T09:00:00+00:00", "kind": "auth", "src_ip": "192.0.2.10", "user": "student1", "outcome": "success"}
+{"timestamp": "2026-01-15T09:00:00+00:00", "kind": "http", "src_ip": "192.0.2.30", "method": "GET", "path": "/", "status": 200}
+{"timestamp": "2026-01-15T09:00:25+00:00", "kind": "http", "src_ip": "192.0.2.30", "method": "GET", "path": "/about", "status": 200}
+{"timestamp": "2026-01-15T09:00:50+00:00", "kind": "http", "src_ip": "192.0.2.30", "method": "GET", "path": "/products", "status": 200}
+{"timestamp": "2026-01-15T09:01:00+00:00", "kind": "auth", "src_ip": "192.0.2.11", "user": "student2", "outcome": "success"}
+{"timestamp": "2026-01-15T09:01:00+00:00", "kind": "auth", "src_ip": "198.51.100.23", "user": "admin", "outcome": "failure"}
+{"timestamp": "2026-01-15T09:01:15+00:00", "kind": "http", "src_ip": "192.0.2.30", "method": "GET", "path": "/help", "status": 200}
+{"timestamp": "2026-01-15T09:01:20+00:00", "kind": "auth", "src_ip": "198.51.100.23", "user": "admin", "outcome": "failure"}
+{"timestamp": "2026-01-15T09:01:40+00:00", "kind": "auth", "src_ip": "198.51.100.23", "user": "admin", "outcome": "failure"}
+{"timestamp": "2026-01-15T09:02:00+00:00", "kind": "auth", "src_ip": "192.0.2.12", "user": "student3", "outcome": "success"}
+{"timestamp": "2026-01-15T09:02:00+00:00", "kind": "auth", "src_ip": "198.51.100.23", "user": "admin", "outcome": "failure"}
+{"timestamp": "2026-01-15T09:02:20+00:00", "kind": "auth", "src_ip": "198.51.100.23", "user": "admin", "outcome": "failure"}
+{"timestamp": "2026-01-15T09:02:40+00:00", "kind": "auth", "src_ip": "198.51.100.23", "user": "admin", "outcome": "failure"}
+{"timestamp": "2026-01-15T09:03:00+00:00", "kind": "auth", "src_ip": "192.0.2.13", "user": "student4", "outcome": "success"}
+{"timestamp": "2026-01-15T09:03:10+00:00", "kind": "auth", "src_ip": "198.51.100.23", "user": "admin", "outcome": "success"}
+{"timestamp": "2026-01-15T09:03:40+00:00", "kind": "auth", "src_ip": "192.0.2.50", "user": "alice", "outcome": "failure"}
+{"timestamp": "2026-01-15T09:03:55+00:00", "kind": "auth", "src_ip": "192.0.2.50", "user": "alice", "outcome": "success"}
+{"timestamp": "2026-01-15T09:04:00+00:00", "kind": "auth", "src_ip": "192.0.2.14", "user": "student5", "outcome": "success"}
+{"timestamp": "2026-01-15T09:05:00+00:00", "kind": "auth", "src_ip": "192.0.2.15", "user": "student6", "outcome": "success"}
+{"timestamp": "2026-01-15T09:05:00+00:00", "kind": "http", "src_ip": "203.0.113.80", "method": "GET", "path": "/admin", "status": 404}
+{"timestamp": "2026-01-15T09:05:03+00:00", "kind": "http", "src_ip": "203.0.113.80", "method": "GET", "path": "/login", "status": 404}
+{"timestamp": "2026-01-15T09:05:06+00:00", "kind": "http", "src_ip": "203.0.113.80", "method": "GET", "path": "/backup", "status": 404}
+{"timestamp": "2026-01-15T09:05:09+00:00", "kind": "http", "src_ip": "203.0.113.80", "method": "GET", "path": "/old", "status": 404}
+{"timestamp": "2026-01-15T09:05:12+00:00", "kind": "http", "src_ip": "203.0.113.80", "method": "GET", "path": "/test", "status": 404}
+{"timestamp": "2026-01-15T09:05:15+00:00", "kind": "http", "src_ip": "203.0.113.80", "method": "GET", "path": "/console", "status": 404}
+{"timestamp": "2026-01-15T09:05:18+00:00", "kind": "http", "src_ip": "203.0.113.80", "method": "GET", "path": "/manager", "status": 404}
+{"timestamp": "2026-01-15T09:05:21+00:00", "kind": "http", "src_ip": "203.0.113.80", "method": "GET", "path": "/api", "status": 404}
+{"timestamp": "2026-01-15T09:05:24+00:00", "kind": "http", "src_ip": "203.0.113.80", "method": "GET", "path": "/debug", "status": 404}
+{"timestamp": "2026-01-15T09:05:27+00:00", "kind": "http", "src_ip": "203.0.113.80", "method": "GET", "path": "/staging", "status": 404}
+{"timestamp": "2026-01-15T09:05:30+00:00", "kind": "http", "src_ip": "203.0.113.80", "method": "GET", "path": "/temp", "status": 404}
+{"timestamp": "2026-01-15T09:05:33+00:00", "kind": "http", "src_ip": "203.0.113.80", "method": "GET", "path": "/archive", "status": 404}
+{"timestamp": "2026-01-15T09:06:00+00:00", "kind": "auth", "src_ip": "192.0.2.16", "user": "student7", "outcome": "success"}
+{"timestamp": "2026-01-15T09:06:20+00:00", "kind": "http", "src_ip": "198.51.100.44", "method": "GET", "path": "/.env", "status": 403}
+{"timestamp": "2026-01-15T09:06:25+00:00", "kind": "http", "src_ip": "198.51.100.44", "method": "GET", "path": "/.git/config", "status": 403}
+{"timestamp": "2026-01-15T09:06:30+00:00", "kind": "http", "src_ip": "198.51.100.44", "method": "GET", "path": "/%2e%2e/etc/passwd", "status": 403}
+{"timestamp": "2026-01-15T09:07:00+00:00", "kind": "auth", "src_ip": "192.0.2.17", "user": "student8", "outcome": "success"}

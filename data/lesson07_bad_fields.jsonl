@@ -1,0 +1,3 @@
+{"timestamp":"2026-01-15T09:00:00+00:00","kind":"auth","src_ip":"192.0.2.10","user":"admin","outcome":"failure"}
+{"timestamp":"2026-01-15T09:01:00+00:00","kind":"auth","src_ip":"192.0.2.20","outcome":"success"}
+{"timestamp":"2026-01-15T09:02:00+00:00","kind":"auth","src_ip":"192.0.2.30","user":"bob","outcome":"failure"}
